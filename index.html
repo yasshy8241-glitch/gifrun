@@ -97,7 +97,6 @@
     <!-- ==================== ヘッダー ==================== -->
     <header class="sticky top-0 z-30 backdrop-blur-md bg-warm-50/90 dark:bg-matte-950/90 border-b border-warm-200 dark:border-matte-700">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
-            <!-- ブランドロゴ「GIFるん」 & 自動最適化バッジ -->
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white flex items-center justify-center shadow-sm ring-2 ring-emerald-500/20">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
@@ -114,11 +113,10 @@
                             <span id="viewport-mode-text">自動最適化</span>
                         </span>
                     </div>
-                    <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5 hidden sm:block">Wu色量子化＋固定パレットで高画質・長時間GIF化</p>
+                    <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5 hidden sm:block">Wu色量子化＋実測LZW容量推定で高画質・長時間GIF化</p>
                 </div>
             </div>
 
-            <!-- ナビゲーション（2タブ構成） & テーマ切替 -->
             <div class="flex items-center gap-2">
                 <nav class="flex items-center bg-warm-100 dark:bg-matte-800 p-1 rounded-xl border border-warm-200 dark:border-matte-700" role="tablist">
                     <button id="tab-create" type="button" role="tab" aria-selected="true"
@@ -132,7 +130,6 @@
                     </button>
                 </nav>
 
-                <!-- ライト / ダークモード切替 -->
                 <button id="btn-theme-toggle" type="button" aria-label="テーマを切り替え"
                     class="p-2.5 rounded-xl bg-warm-100 dark:bg-matte-800 border border-warm-200 dark:border-matte-700 text-stone-700 dark:text-stone-300 hover:bg-warm-200 dark:hover:bg-matte-700 transition-colors">
                     <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -184,7 +181,6 @@
                         <span class="text-xs text-stone-400 dark:text-stone-500">MP4 / MOV / WebM 対応</span>
                     </div>
 
-                    <!-- ドラッグ＆ドロップ + ライブラリ選択 -->
                     <div id="drop-zone" class="relative border-2 border-dashed border-warm-300 dark:border-matte-700 rounded-2xl p-6 sm:p-8 text-center transition-all hover:border-emerald-500 dark:hover:border-emerald-500 cursor-pointer bg-warm-50/50 dark:bg-matte-800/40">
                         <input type="file" id="file-input" accept="video/*"
                             class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
@@ -201,14 +197,12 @@
                         </div>
                     </div>
 
-                    <!-- 区切り線 -->
                     <div class="my-5 flex items-center gap-3">
                         <div class="h-px flex-1 bg-warm-200 dark:bg-matte-700"></div>
                         <span class="text-xs font-semibold text-stone-400 dark:text-stone-500">または</span>
                         <div class="h-px flex-1 bg-warm-200 dark:bg-matte-700"></div>
                     </div>
 
-                    <!-- PC画面録画ボタン -->
                     <button id="btn-start-record" type="button"
                         class="w-full py-3.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-sm transition-all flex items-center justify-center gap-2.5">
                         <span class="w-3 h-3 rounded-full bg-white ring-4 ring-white/30"></span>
@@ -255,21 +249,18 @@
                         </button>
                     </div>
 
-                    <!-- 動画プレイヤー（向き・画面高さに合わせて自動調整） -->
                     <div id="video-preview-wrapper" class="rounded-xl overflow-hidden bg-black flex items-center justify-center border border-warm-200 dark:border-matte-700 transition-all" style="height: 280px;">
                         <video id="video-preview" class="w-full h-full object-contain" controls playsinline muted></video>
                     </div>
 
-                    <!-- 動画メタ情報 -->
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-400 bg-warm-50 dark:bg-matte-800/60 px-3.5 py-2.5 rounded-xl border border-warm-200/70 dark:border-matte-700">
                         <span>元動画: <strong id="meta-original" class="text-stone-700 dark:text-stone-200">-- × --</strong> (<span id="meta-duration">0.0秒</span>)</span>
                         <span>出力予定: <strong id="meta-output" class="text-emerald-600 dark:text-emerald-400">-- × --</strong></span>
                     </div>
 
-                    <!-- 1フレーム即時画質チェックボタン -->
                     <button id="btn-quality-check" type="button"
                         class="w-full py-3 px-4 rounded-xl bg-warm-100 hover:bg-warm-200 dark:bg-matte-800 dark:hover:bg-matte-700 border border-warm-300 dark:border-matte-700 text-stone-800 dark:text-stone-100 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
-                        <span>🔍 現在のフレームでGIF画質を事前チェック</span>
+                        <span>🔍 現在のフレームでGIF画質・1枚容量を事前チェック</span>
                     </button>
 
                     <!-- トリミング設定 -->
@@ -294,7 +285,6 @@
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <!-- 開始位置 -->
                             <div class="bg-warm-50 dark:bg-matte-800/70 p-3 rounded-xl border border-warm-200 dark:border-matte-700 space-y-2">
                                 <div class="flex items-center justify-between">
                                     <label for="trim-start" class="text-[11px] font-bold text-stone-500 dark:text-stone-400">開始位置</label>
@@ -308,7 +298,6 @@
                                 </div>
                             </div>
 
-                            <!-- 終了位置 -->
                             <div class="bg-warm-50 dark:bg-matte-800/70 p-3 rounded-xl border border-warm-200 dark:border-matte-700 space-y-2">
                                 <div class="flex items-center justify-between">
                                     <label for="trim-end" class="text-[11px] font-bold text-stone-500 dark:text-stone-400">終了位置</label>
@@ -336,7 +325,7 @@
                         <span id="loop-speed-chip" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-warm-100 dark:bg-matte-800 text-stone-600 dark:text-stone-300">1.0x 等速</span>
                     </div>
 
-                    <!-- 1ループの長さ 強調表示 -->
+                    <!-- 1ループの長さ & 実測ベース推定容量 -->
                     <div class="rounded-2xl bg-gradient-to-br from-emerald-500/10 via-warm-50 to-warm-50 dark:from-emerald-500/15 dark:via-matte-800 dark:to-matte-800 border border-emerald-500/25 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <p class="text-xs font-bold text-emerald-700 dark:text-emerald-400">1ループの長さ（生成予定）</p>
@@ -348,9 +337,9 @@
                         </div>
                         <div class="text-right space-y-1">
                             <span id="est-size-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-warm-200/70 dark:bg-matte-700 text-stone-600 dark:text-stone-300">
-                                容量目安: --
+                                推定容量: --
                             </span>
-                            <p id="loop-formula-hint" class="text-[11px] text-stone-500 dark:text-stone-400">動画を選ぶと自動計算されます</p>
+                            <p id="loop-formula-hint" class="text-[11px] text-stone-500 dark:text-stone-400">動画を選ぶと実フレームから精密計算します</p>
                         </div>
                     </div>
 
@@ -369,8 +358,8 @@
                             <p id="metric-resolution" class="text-xs sm:text-sm font-extrabold font-mono text-stone-800 dark:text-stone-100 mt-0.5">-- × --</p>
                         </div>
                         <div class="rounded-xl bg-warm-50 dark:bg-matte-800/70 border border-warm-200/80 dark:border-matte-700 p-2.5">
-                            <p class="text-[10px] font-bold text-stone-400 dark:text-stone-500">推定容量目安</p>
-                            <p id="metric-est-size" class="text-xs sm:text-sm font-extrabold font-mono text-stone-800 dark:text-stone-100 mt-0.5">--</p>
+                            <p class="text-[10px] font-bold text-stone-400 dark:text-stone-500">推定容量（実測値）</p>
+                            <p id="metric-est-size" class="text-xs sm:text-sm font-extrabold font-mono text-emerald-700 dark:text-emerald-400 mt-0.5">--</p>
                         </div>
                     </div>
 
@@ -415,7 +404,7 @@
                     <div class="space-y-2.5">
                         <div class="flex items-center justify-between">
                             <label class="block text-sm font-bold text-stone-800 dark:text-stone-100">画像サイズ（短辺基準・用途で選ぶ）</label>
-                            <span class="text-[11px] text-stone-400 dark:text-stone-500">元動画より拡大しません</span>
+                            <span id="size-cap-note" class="text-[11px] text-stone-400 dark:text-stone-500">元動画より拡大しません</span>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="画像サイズプリセット">
                             <button type="button" data-size="320" data-label="軽量（チャット用）"
@@ -424,7 +413,7 @@
                                     <span class="font-bold text-sm text-stone-900 dark:text-white">軽量</span>
                                     <span class="text-xs font-mono font-semibold text-stone-400 dark:text-stone-500">短辺 320px</span>
                                 </div>
-                                <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">LINE・Slack向け / 縦9:16で320×568</p>
+                                <p class="size-desc text-xs text-stone-500 dark:text-stone-400 mt-1">LINE・Slack向け / 縦9:16で320×568</p>
                             </button>
 
                             <button type="button" data-size="480" data-label="標準（スマホ向け）"
@@ -436,7 +425,7 @@
                                     </span>
                                     <span class="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400">短辺 480px</span>
                                 </div>
-                                <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">スマホ閲覧に最適 / 縦9:16で480×854</p>
+                                <p class="size-desc text-xs text-stone-500 dark:text-stone-400 mt-1">スマホ閲覧に最適 / 縦9:16で480×854</p>
                             </button>
 
                             <button type="button" data-size="640" data-label="高画質（PC向け）"
@@ -445,7 +434,7 @@
                                     <span class="font-bold text-sm text-stone-900 dark:text-white">高画質</span>
                                     <span class="text-xs font-mono font-semibold text-stone-400 dark:text-stone-500">短辺 640px</span>
                                 </div>
-                                <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">資料・PC閲覧向け / 縦9:16で640×1138</p>
+                                <p class="size-desc text-xs text-stone-500 dark:text-stone-400 mt-1">資料・PC閲覧向け / 縦9:16で640×1138</p>
                             </button>
 
                             <button type="button" data-size="720" data-label="超高画質"
@@ -454,12 +443,12 @@
                                     <span class="font-bold text-sm text-stone-900 dark:text-white">超高画質</span>
                                     <span class="text-xs font-mono font-semibold text-stone-400 dark:text-stone-500">短辺 720px</span>
                                 </div>
-                                <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">実写や細かい文字も鮮明 / 720×1280</p>
+                                <p class="size-desc text-xs text-stone-500 dark:text-stone-400 mt-1">実写や細かい文字も鮮明 / 720×1280</p>
                             </button>
                         </div>
                     </div>
 
-                    <!-- パレット方式 2択（FFmpeg方式の固定パレット vs フレーム別） -->
+                    <!-- パレット方式 2択 -->
                     <div class="space-y-2.5">
                         <div class="flex items-center justify-between">
                             <label class="block text-sm font-bold text-stone-800 dark:text-stone-100">パレット方式（チカチカ防止）</label>
@@ -472,7 +461,7 @@
                                     <span class="font-bold text-sm text-stone-900 dark:text-white">固定パレット</span>
                                     <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500 text-white font-bold shrink-0">おすすめ</span>
                                 </div>
-                                <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">実写・チカチカ防止（全編共通の最適256色・軽量）</p>
+                                <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">全編共通の最適256色・チカチカ防止・軽量</p>
                             </button>
 
                             <button type="button" data-palette="local" data-palette-label="フレーム別パレット"
@@ -489,9 +478,9 @@
                     <!-- 画質仕上げ 3択 -->
                     <div class="space-y-2.5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <label class="block text-sm font-bold text-stone-800 dark:text-stone-100">画質仕上げ</label>
+                            <label class="block text-sm font-bold text-stone-800 dark:text-stone-100">画質仕上げ（圧縮率・容量にも影響）</label>
                             <span id="auto-finish-badge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
-                                変換時に実写／画面録画を自動判定
+                                実写／画面録画を自動判定
                             </span>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="画質仕上げプリセット">
@@ -508,18 +497,18 @@
                                 class="finish-preset-btn text-left p-3.5 rounded-xl border-2 transition-all border-warm-200 dark:border-matte-700 bg-warm-50/40 dark:bg-matte-800/40 hover:border-emerald-400">
                                 <div class="flex items-center justify-between gap-1.5">
                                     <span class="font-bold text-sm text-stone-900 dark:text-white">なめらか</span>
-                                    <span class="text-[10px] font-semibold text-stone-400 dark:text-stone-500">実写向け</span>
+                                    <span class="text-[10px] font-semibold text-stone-400 dark:text-stone-500">実写・高画質</span>
                                 </div>
-                                <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">蛇行FS拡散(75%)で木目・影を自然に</p>
+                                <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">ディザ拡散で階調自然（容量は大きめ）</p>
                             </button>
 
                             <button type="button" data-finish="crisp" data-finish-label="くっきり"
                                 class="finish-preset-btn text-left p-3.5 rounded-xl border-2 transition-all border-warm-200 dark:border-matte-700 bg-warm-50/40 dark:bg-matte-800/40 hover:border-emerald-400">
                                 <div class="flex items-center justify-between gap-1.5">
                                     <span class="font-bold text-sm text-stone-900 dark:text-white">くっきり</span>
-                                    <span class="text-[10px] font-semibold text-stone-400 dark:text-stone-500">画面録画</span>
+                                    <span class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">軽量・UI向け</span>
                                 </div>
-                                <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">ディザOFFで細い文字やUIをシャープに</p>
+                                <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">ディザOFFで文字鮮明＆高圧縮で軽量化</p>
                             </button>
                         </div>
                     </div>
@@ -572,7 +561,7 @@
                         </div>
                     </div>
 
-                    <!-- 静止フレーム自動統合トグル（省容量・長時間化） -->
+                    <!-- 静止フレーム自動統合トグル -->
                     <div class="rounded-xl bg-warm-50 dark:bg-matte-800/70 border border-warm-200 dark:border-matte-700 p-4 flex items-center justify-between gap-3">
                         <div class="min-w-0">
                             <div class="flex items-center gap-2">
@@ -661,8 +650,23 @@
                         </span>
                     </div>
 
+                    <!-- ★ 追加: ダウンロード前の実際のGIF容量 強調表示ボックス -->
+                    <div class="rounded-xl bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-500/30 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <p class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">生成された実際のファイル容量</p>
+                            <div class="flex items-baseline gap-2 mt-0.5">
+                                <span id="result-actual-size" class="text-2xl sm:text-3xl font-extrabold font-mono text-stone-900 dark:text-white">-- MB</span>
+                                <span id="result-size-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-600 text-white">軽量</span>
+                            </div>
+                        </div>
+                        <div class="text-right text-xs text-stone-600 dark:text-stone-300 space-y-0.5 font-mono">
+                            <p id="result-size-compare">事前推定: --</p>
+                            <p id="result-frame-avg" class="text-[11px] text-stone-500 dark:text-stone-400">平均 -- KB / フレーム</p>
+                        </div>
+                    </div>
+
                     <!-- 静止フレーム統合レポート -->
-                    <div id="result-dedup-banner" class="hidden rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/30 px-3.5 py-2.5 text-xs font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
+                    <div id="result-dedup-banner" class="hidden rounded-xl bg-warm-50 dark:bg-matte-800/80 border border-warm-200 dark:border-matte-700 px-3.5 py-2.5 text-xs font-bold text-stone-700 dark:text-stone-300 flex items-center gap-2">
                         <svg class="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"></path>
                         </svg>
@@ -679,7 +683,7 @@
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                             </svg>
-                            <span>GIFをダウンロード</span>
+                            <span id="btn-download-label">GIFをダウンロード</span>
                         </button>
                         <button id="btn-goto-history" type="button"
                             class="py-3.5 px-5 rounded-xl bg-warm-100 hover:bg-warm-200 dark:bg-matte-800 dark:hover:bg-matte-700 text-stone-700 dark:text-stone-200 font-bold text-sm transition-colors">
@@ -703,7 +707,6 @@
                 </button>
             </div>
 
-            <!-- 履歴が空のとき -->
             <div id="history-empty" class="bg-white dark:bg-matte-900 rounded-2xl border border-warm-200 dark:border-matte-700 p-10 text-center space-y-3">
                 <div class="mx-auto w-14 h-14 rounded-2xl bg-warm-100 dark:bg-matte-800 text-stone-400 dark:text-stone-500 flex items-center justify-center">
                     <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -718,13 +721,12 @@
                 </button>
             </div>
 
-            <!-- 履歴一覧グリッド -->
             <div id="history-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
     </main>
 
-    <!-- ==================== モーダル: 1フレーム画質チェック（元動画 vs GIF比較） ==================== -->
+    <!-- ==================== モーダル: 1フレーム画質チェック ==================== -->
     <div id="quality-check-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white dark:bg-matte-900 w-full max-w-4xl rounded-2xl border border-warm-200 dark:border-matte-700 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
             <div class="px-5 py-3.5 border-b border-warm-200 dark:border-matte-700 flex items-center justify-between gap-3">
@@ -742,7 +744,6 @@
                 </button>
             </div>
 
-            <!-- 表示モード切替バー -->
             <div class="px-5 py-2.5 bg-warm-50 dark:bg-matte-800/80 border-b border-warm-200 dark:border-matte-700 flex flex-wrap items-center justify-between gap-2">
                 <div class="inline-flex bg-warm-200/70 dark:bg-matte-900 p-1 rounded-xl gap-1">
                     <button id="qc-view-side" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-white dark:bg-matte-700 text-stone-900 dark:text-white shadow-sm">
@@ -758,9 +759,7 @@
                 <span id="qc-info-text" class="text-xs font-mono text-emerald-700 dark:text-emerald-400 font-bold"></span>
             </div>
 
-            <!-- 比較キャンバスエリア -->
             <div class="p-4 bg-warm-100 dark:bg-matte-950 flex-1 overflow-auto">
-                <!-- 並べて比較 -->
                 <div id="qc-side-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
                     <div class="space-y-1.5 text-center">
                         <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-stone-200 dark:bg-matte-800 text-stone-700 dark:text-stone-300">元動画（リサイズ後）</span>
@@ -776,7 +775,6 @@
                     </div>
                 </div>
 
-                <!-- 単体切替表示 -->
                 <div id="qc-single-container" class="hidden space-y-2 text-center">
                     <span id="qc-single-label" class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">GIF変換後</span>
                     <div class="rounded-xl bg-black/5 dark:bg-black/40 p-2 border border-warm-200 dark:border-matte-700 flex justify-center">
@@ -856,13 +854,10 @@
         'use strict';
 
         // ============================================================
-        // 1. Xiaolin Wu's 3D Color Quantizer (33x33x33 モーメントテーブル)
-        //    - 知覚重み (R:2, G:4, B:3) による正確な3D分散最小化
-        //    - 単一フレーム／複数フレーム（最大24枚）どちらのヒストグラム構築にも対応
-        //    - 単色・少色フレームでもNaNやクラッシュが起きない安全設計
+        // 1. Xiaolin Wu's 3D Color Quantizer
         // ============================================================
         const WU_SIDE = 33;
-        const WU_SIZE = WU_SIDE * WU_SIDE * WU_SIDE; // 35,937
+        const WU_SIZE = WU_SIDE * WU_SIDE * WU_SIDE;
 
         class WuQuantizer {
             constructor() {
@@ -878,7 +873,6 @@
                 return (r * 33 + g) * 33 + b;
             }
 
-            // RGBAバッファを3Dヒストグラムへ加算（フル8-bit値を蓄積し正確な重心を維持）
             addRgba(rgba, pixelStride = 1) {
                 const wt = this.wt;
                 const mr = this.mr;
@@ -907,7 +901,6 @@
                 this.totalWeight += added;
             }
 
-            // 3D累積和（プレフィックスサム）を構築
             _buildMoments() {
                 const wt = this.wt;
                 const mr = this.mr;
@@ -1099,7 +1092,6 @@
                 return true;
             }
 
-            // 最大256色の最適パレットを生成し、加重輝度 L = 2R + 4G + 3B 昇順にソートして返す
             quantize(maxColors = 256) {
                 const palette = new Uint8Array(256 * 3);
 
@@ -1150,7 +1142,6 @@
                     }
                 }
 
-                // 各ボックスの正確な8-bit加重平均RGBを算出
                 const uniqueSet = new Set();
                 const colors = [];
 
@@ -1171,7 +1162,6 @@
                     colors.push({ r: 0, g: 0, b: 0, L: 0 });
                 }
 
-                // 加重輝度 L = 2R + 4G + 3B の昇順にソート（二分探索＋厳密枝刈り用）
                 colors.sort((a, b) => a.L - b.L);
 
                 const colorCount = Math.min(256, colors.length);
@@ -1196,12 +1186,7 @@
         }
 
         // ============================================================
-        // 2. 100%数学的に厳密な最近傍色マッピング & 誤差拡散ディザリング
-        //    - 知覚重み距離: dist = 2*dR^2 + 4*dG^2 + 3*dB^2
-        //    - 輝度 L = 2R + 4G + 3B で二分探索し、コーシー＝シュワルツ下界
-        //      dL * dL >= 9 * bestDist で枝刈り（誤枝刈りゼロを数学的に保証）
-        //    - なめらか: 蛇行 Floyd-Steinberg 誤差拡散（強度75%、±40クランプ）
-        //    - くっきり: ディザリングOFF（UI・文字用）
+        // 2. 最近傍色マッピング & 誤差拡散ディザリング
         // ============================================================
         function mapPixelsToPalette(rgba, width, height, palInfo, finishMode) {
             const totalPixels = width * height;
@@ -1231,7 +1216,6 @@
                 while (left >= 0 || right < colorCount) {
                     if (left >= 0) {
                         const dL = L - luma[left];
-                        // コーシー＝シュワルツ下界: dL^2 <= 9 * dist
                         if (dL * dL >= 9 * bestDist) {
                             left = -1;
                         } else {
@@ -1269,7 +1253,6 @@
             };
 
             if (finishMode === 'crisp') {
-                // 「くっきり」: ディザリングなし（直前ピクセル一致キャッシュで高速化）
                 let lastKey = -1;
                 let lastIdx = 0;
                 for (let i = 0, p = 0; i < totalPixels; i++, p += 4) {
@@ -1288,7 +1271,6 @@
                 return indices;
             }
 
-            // 「なめらか」: 蛇行スキャン Floyd-Steinberg 誤差拡散（強度75%、誤差クランプ±40）
             const strength = 0.75;
             const w7 = (7 / 16) * strength;
             const w3 = (3 / 16) * strength;
@@ -1333,7 +1315,6 @@
                     let eg = g - palG[palIdx];
                     let eb = b - palB[palIdx];
 
-                    // チャンネルごとに ±40 でクランプし色飛び・粒状ノイズを防止
                     if (er < -40) er = -40; else if (er > 40) er = 40;
                     if (eg < -40) eg = -40; else if (eg > 40) eg = 40;
                     if (eb < -40) eb = -40; else if (eb > 40) eb = 40;
@@ -1367,8 +1348,105 @@
         }
 
         // ============================================================
-        // 3. GIF89a + 厳密準拠 LZW ストリーミングエンコーダー
-        //    - Global Color Table（固定パレット）および Local Color Table（フレーム別）両対応
+        // 3. 独立したLZWエンコード関数（実測容量計算にも流用）
+        // ============================================================
+        function lzwEncodeIndices(indices) {
+            const minCodeSize = 8;
+            const clearCode = 256;
+            const eoiCode = 257;
+            const tableSize = 8192;
+            const tableMask = tableSize - 1;
+            const hashKeys = new Int32Array(tableSize);
+            const hashVals = new Int16Array(tableSize);
+            hashKeys.fill(-1);
+
+            const outBytes = [];
+            outBytes.push(minCodeSize);
+
+            const block = new Uint8Array(255);
+            let blockPos = 0;
+            let bitBuf = 0;
+            let bitCount = 0;
+
+            const flushBlock = () => {
+                if (blockPos > 0) {
+                    outBytes.push(blockPos);
+                    for (let i = 0; i < blockPos; i++) outBytes.push(block[i]);
+                    blockPos = 0;
+                }
+            };
+
+            const writeBits = (code, size) => {
+                bitBuf |= (code << bitCount);
+                bitCount += size;
+                while (bitCount >= 8) {
+                    block[blockPos++] = bitBuf & 0xFF;
+                    bitBuf >>>= 8;
+                    bitCount -= 8;
+                    if (blockPos === 255) flushBlock();
+                }
+            };
+
+            let codeSize = minCodeSize + 1;
+            let maxCode = 1 << codeSize;
+            let nextCode = eoiCode + 1;
+
+            writeBits(clearCode, codeSize);
+
+            if (indices.length > 0) {
+                let prefix = indices[0];
+                for (let i = 1; i < indices.length; i++) {
+                    const k = indices[i];
+                    const key = (prefix << 8) | k;
+                    let h = ((key * 2654435761) >>> 19) & tableMask;
+                    let found = -1;
+
+                    while (hashKeys[h] !== -1) {
+                        if (hashKeys[h] === key) {
+                            found = hashVals[h];
+                            break;
+                        }
+                        h = (h + 1) & tableMask;
+                    }
+
+                    if (found !== -1) {
+                        prefix = found;
+                    } else {
+                        writeBits(prefix, codeSize);
+                        if (nextCode < 4096) {
+                            hashKeys[h] = key;
+                            hashVals[h] = nextCode;
+                            nextCode++;
+                            if (nextCode > maxCode && codeSize < 12) {
+                                codeSize++;
+                                maxCode = 1 << codeSize;
+                            }
+                        } else {
+                            writeBits(clearCode, codeSize);
+                            hashKeys.fill(-1);
+                            codeSize = minCodeSize + 1;
+                            maxCode = 1 << codeSize;
+                            nextCode = eoiCode + 1;
+                        }
+                        prefix = k;
+                    }
+                }
+                writeBits(prefix, codeSize);
+            }
+
+            writeBits(eoiCode, codeSize);
+
+            if (bitCount > 0) {
+                block[blockPos++] = bitBuf & 0xFF;
+            }
+            flushBlock();
+            outBytes.push(0x00);
+
+            return new Uint8Array(outBytes);
+        }
+
+        // ============================================================
+        // 4. GIF89a + 厳密準拠 LZW ストリーミングエンコーダー
         // ============================================================
         class PureGifEncoder {
             constructor(width, height, finishMode = 'smooth', globalPaletteInfo = null) {
@@ -1386,11 +1464,8 @@
                 const h = this.height;
                 const hasGlobal = !!this.globalPaletteInfo;
 
-                // GIF89a ヘッダ + Logical Screen Descriptor
-                // Global Color Table 有り: 0xF7 (GCT=1, ColorRes=7, Sort=0, Size=7 -> 256色)
-                // Global Color Table 無し: 0x70 (GCT=0, ColorRes=7)
                 this.chunks.push(new Uint8Array([
-                    0x47, 0x49, 0x46, 0x38, 0x39, 0x61, // "GIF89a"
+                    0x47, 0x49, 0x46, 0x38, 0x39, 0x61,
                     w & 0xFF, (w >> 8) & 0xFF,
                     h & 0xFF, (h >> 8) & 0xFF,
                     hasGlobal ? 0xF7 : 0x70,
@@ -1402,7 +1477,6 @@
                     this.chunks.push(this.globalPaletteInfo.palette);
                 }
 
-                // NETSCAPE2.0 Application Extension (無限ループ: 0x0000)
                 this.chunks.push(new Uint8Array([
                     0x21, 0xFF, 0x0B,
                     0x4E, 0x45, 0x54, 0x53, 0x43, 0x41, 0x50, 0x45, 0x32, 0x2E, 0x30,
@@ -1410,118 +1484,19 @@
                 ]));
             }
 
-            // GIF89a仕様厳密準拠 LZWエンコード（minCodeSize=8, Clear=256, EOI=257, 9〜12bit）
-            _lzwEncode(indices) {
-                const minCodeSize = 8;
-                const clearCode = 256;
-                const eoiCode = 257;
-                const tableSize = 8192;
-                const tableMask = tableSize - 1;
-                const hashKeys = new Int32Array(tableSize);
-                const hashVals = new Int16Array(tableSize);
-                hashKeys.fill(-1);
-
-                const outBytes = [];
-                outBytes.push(minCodeSize);
-
-                const block = new Uint8Array(255);
-                let blockPos = 0;
-                let bitBuf = 0;
-                let bitCount = 0;
-
-                const flushBlock = () => {
-                    if (blockPos > 0) {
-                        outBytes.push(blockPos);
-                        for (let i = 0; i < blockPos; i++) outBytes.push(block[i]);
-                        blockPos = 0;
-                    }
-                };
-
-                const writeBits = (code, size) => {
-                    bitBuf |= (code << bitCount);
-                    bitCount += size;
-                    while (bitCount >= 8) {
-                        block[blockPos++] = bitBuf & 0xFF;
-                        bitBuf >>>= 8;
-                        bitCount -= 8;
-                        if (blockPos === 255) flushBlock();
-                    }
-                };
-
-                let codeSize = minCodeSize + 1; // 9
-                let maxCode = 1 << codeSize;    // 512
-                let nextCode = eoiCode + 1;     // 258
-
-                writeBits(clearCode, codeSize);
-
-                if (indices.length > 0) {
-                    let prefix = indices[0];
-                    for (let i = 1; i < indices.length; i++) {
-                        const k = indices[i];
-                        const key = (prefix << 8) | k;
-                        let h = ((key * 2654435761) >>> 19) & tableMask;
-                        let found = -1;
-
-                        while (hashKeys[h] !== -1) {
-                            if (hashKeys[h] === key) {
-                                found = hashVals[h];
-                                break;
-                            }
-                            h = (h + 1) & tableMask;
-                        }
-
-                        if (found !== -1) {
-                            prefix = found;
-                        } else {
-                            writeBits(prefix, codeSize);
-                            if (nextCode < 4096) {
-                                hashKeys[h] = key;
-                                hashVals[h] = nextCode;
-                                nextCode++;
-                                if (nextCode > maxCode && codeSize < 12) {
-                                    codeSize++;
-                                    maxCode = 1 << codeSize;
-                                }
-                            } else {
-                                writeBits(clearCode, codeSize);
-                                hashKeys.fill(-1);
-                                codeSize = minCodeSize + 1;
-                                maxCode = 1 << codeSize;
-                                nextCode = eoiCode + 1;
-                            }
-                            prefix = k;
-                        }
-                    }
-                    writeBits(prefix, codeSize);
-                }
-
-                writeBits(eoiCode, codeSize);
-
-                if (bitCount > 0) {
-                    block[blockPos++] = bitBuf & 0xFF;
-                }
-                flushBlock();
-                outBytes.push(0x00); // Block Terminator
-
-                return new Uint8Array(outBytes);
-            }
-
-            // 1フレームを圧縮してチャンク配列へ追加
             addFrame(rgbaData, delayCentisec) {
                 const clampedDelay = Math.max(2, Math.min(65535, Math.round(delayCentisec)));
                 const w = this.width;
                 const h = this.height;
                 const useGlobal = !!this.globalPaletteInfo;
 
-                // Graphic Control Extension (8 bytes)
                 this.chunks.push(new Uint8Array([
                     0x21, 0xF9, 0x04,
-                    0x04, // Disposal Method = 1 (Do not dispose)
+                    0x04,
                     clampedDelay & 0xFF, (clampedDelay >> 8) & 0xFF,
                     0x00, 0x00
                 ]));
 
-                // Image Descriptor (10 bytes)
                 this.chunks.push(new Uint8Array([
                     0x2C,
                     0x00, 0x00, 0x00, 0x00,
@@ -1539,19 +1514,19 @@
                 }
 
                 const indices = mapPixelsToPalette(rgbaData, w, h, palInfo, this.finishMode);
-                const compressed = this._lzwEncode(indices);
+                const compressed = lzwEncodeIndices(indices);
                 this.chunks.push(compressed);
                 this.frameCount++;
             }
 
             finish() {
-                this.chunks.push(new Uint8Array([0x3B])); // GIF Trailer
+                this.chunks.push(new Uint8Array([0x3B]));
                 return new Blob(this.chunks, { type: 'image/gif' });
             }
         }
 
         // ============================================================
-        // 4. 状態管理 (State) & 定数
+        // 5. 状態管理 (State) & 定数
         // ============================================================
         const MAX_FRAMES = 600;
         const SPEED_PRESETS = [1, 1.5, 2, 3];
@@ -1577,6 +1552,9 @@
             selectedSpeed: 1,
             selectedSpeedLabel: '1.0x 等速',
             enableDedup: true,
+            // 実測容量推定用キャッシュ
+            lastEstimatedBytes: 0,
+            estimateToken: 0,
             // ループ再生プレビュー
             isRangePreviewing: false,
             // 録画状態
@@ -1605,10 +1583,9 @@
         };
 
         // ============================================================
-        // 5. DOM要素の取得
+        // 6. DOM要素の取得
         // ============================================================
         const el = {
-            // ヘッダー・タブ
             viewportModeText: document.getElementById('viewport-mode-text'),
             tabCreate: document.getElementById('tab-create'),
             tabHistory: document.getElementById('tab-history'),
@@ -1617,13 +1594,11 @@
             viewCreate: document.getElementById('view-create'),
             viewHistory: document.getElementById('view-history'),
 
-            // アラート
             alertBanner: document.getElementById('alert-banner'),
             alertTitle: document.getElementById('alert-title'),
             alertMessage: document.getElementById('alert-message'),
             btnCloseAlert: document.getElementById('btn-close-alert'),
 
-            // 入力・録画
             inputCard: document.getElementById('input-card'),
             dropZone: document.getElementById('drop-zone'),
             fileInput: document.getElementById('file-input'),
@@ -1633,7 +1608,6 @@
             liveRecordPreview: document.getElementById('live-record-preview'),
             btnStopRecord: document.getElementById('btn-stop-record'),
 
-            // 動画プレビュー＆トリミング
             videoCard: document.getElementById('video-card'),
             videoAspectBadge: document.getElementById('video-aspect-badge'),
             videoFilename: document.getElementById('video-filename'),
@@ -1654,7 +1628,6 @@
             trimStart: document.getElementById('trim-start'),
             trimEnd: document.getElementById('trim-end'),
 
-            // 生成プレビュー情報・途切れ警告
             loopSpeedChip: document.getElementById('loop-speed-chip'),
             loopSecondsValue: document.getElementById('loop-seconds-value'),
             estSizeBadge: document.getElementById('est-size-badge'),
@@ -1670,7 +1643,7 @@
             truncationWarningList: document.getElementById('truncation-warning-list'),
             quickFixButtons: document.getElementById('quick-fix-buttons'),
 
-            // プリセット・トグル・変換
+            sizeCapNote: document.getElementById('size-cap-note'),
             sizePresetBtns: document.querySelectorAll('.size-preset-btn'),
             palettePresetBtns: document.querySelectorAll('.palette-preset-btn'),
             finishPresetBtns: document.querySelectorAll('.finish-preset-btn'),
@@ -1690,20 +1663,23 @@
             // 結果カード
             resultCard: document.getElementById('result-card'),
             resultMeta: document.getElementById('result-meta'),
+            resultActualSize: document.getElementById('result-actual-size'),
+            resultSizeBadge: document.getElementById('result-size-badge'),
+            resultSizeCompare: document.getElementById('result-size-compare'),
+            resultFrameAvg: document.getElementById('result-frame-avg'),
             resultDedupBanner: document.getElementById('result-dedup-banner'),
             resultDedupText: document.getElementById('result-dedup-text'),
             gifResultImg: document.getElementById('gif-result-img'),
             btnDownloadResult: document.getElementById('btn-download-result'),
+            btnDownloadLabel: document.getElementById('btn-download-label'),
             btnGotoHistory: document.getElementById('btn-goto-history'),
 
-            // 履歴
             historyStorageNote: document.getElementById('history-storage-note'),
             btnClearHistory: document.getElementById('btn-clear-history'),
             historyEmpty: document.getElementById('history-empty'),
             btnBackToCreate: document.getElementById('btn-back-to-create'),
             historyList: document.getElementById('history-list'),
 
-            // 1フレーム画質チェックモーダル
             qualityCheckModal: document.getElementById('quality-check-modal'),
             qcMeta: document.getElementById('qc-meta'),
             btnCloseQc: document.getElementById('btn-close-qc'),
@@ -1719,7 +1695,6 @@
             qcCanvasSingle: document.getElementById('qc-canvas-single'),
             qcSingleLabel: document.getElementById('qc-single-label'),
 
-            // 拡大プレビューモーダル & 削除確認モーダル
             previewModal: document.getElementById('preview-modal'),
             modalTitle: document.getElementById('modal-title'),
             modalMeta: document.getElementById('modal-meta'),
@@ -1730,13 +1705,12 @@
             btnConfirmCancel: document.getElementById('btn-confirm-cancel'),
             btnConfirmOk: document.getElementById('btn-confirm-ok'),
 
-            // トースト
             toast: document.getElementById('toast'),
             toastInner: document.getElementById('toast-inner')
         };
 
         // ============================================================
-        // 6. ユーティリティ関数
+        // 7. ユーティリティ関数
         // ============================================================
         let toastTimerId = null;
         function showToast(msg) {
@@ -1795,7 +1769,7 @@
         }
 
         // ============================================================
-        // 7. テーマ切替 & 画面比率自動最適化
+        // 8. テーマ切替 & 画面比率自動最適化
         // ============================================================
         function initTheme() {
             try {
@@ -1824,7 +1798,6 @@
             }
             el.viewportModeText.textContent = modeText;
 
-            // 動画プレビュー枠の高さを動画の向きと画面サイズに合わせて最適化
             if (state.videoWidth && state.videoHeight) {
                 let targetH = 280;
                 if (state.videoOrientation === 'portrait') {
@@ -1839,7 +1812,7 @@
         }
 
         // ============================================================
-        // 8. タブ切替
+        // 9. タブ切替
         // ============================================================
         function switchTab(tab) {
             state.activeTab = tab;
@@ -1869,10 +1842,31 @@
         }
 
         // ============================================================
-        // 9. プリセット選択制御
+        // 10. プリセット選択制御（すべての変更で即座に容量再計算）
         // ============================================================
         const activePresetCls = ['border-emerald-500', 'bg-emerald-500/5', 'dark:bg-emerald-500/10', 'ring-1', 'ring-emerald-500/30'];
         const inactivePresetCls = ['border-warm-200', 'dark:border-matte-700', 'bg-warm-50/40', 'dark:bg-matte-800/40'];
+
+        function updateSizePresetBadges() {
+            const origShort = Math.min(state.videoWidth || 0, state.videoHeight || 0);
+            el.sizePresetBtns.forEach((b) => {
+                const targetSize = Number(b.dataset.size);
+                const descEl = b.querySelector('.size-desc');
+                if (!descEl) return;
+
+                if (origShort > 0) {
+                    const { width, height } = calcOutputDimensionsForSize(targetSize);
+                    if (origShort <= targetSize) {
+                        descEl.textContent = `出力: ${width}×${height}（元動画が小さいため等倍）`;
+                    } else {
+                        descEl.textContent = `出力: ${width}×${height} に縮小して軽量化`;
+                    }
+                }
+            });
+            if (origShort > 0) {
+                el.sizeCapNote.textContent = `元動画短辺: ${origShort}px（拡大は行いません）`;
+            }
+        }
 
         function selectSizePreset(sizeVal) {
             const num = Number(sizeVal);
@@ -1925,12 +1919,14 @@
                 }
             });
             if (finishVal === 'auto') {
-                el.autoFinishBadge.textContent = '変換時に実写／画面録画を自動判定';
+                el.autoFinishBadge.textContent = '実写／画面録画を自動判定';
             } else if (finishVal === 'smooth') {
                 el.autoFinishBadge.textContent = '蛇行FS誤差拡散 75%（実写向け）';
             } else {
-                el.autoFinishBadge.textContent = 'ディザOFF（画面録画・文字向け）';
+                el.autoFinishBadge.textContent = 'ディザOFF（高圧縮・軽量）';
             }
+            // ★ 画質仕上げを変えた時も推定容量を即座に再計算
+            updateLoopAndWarningUI();
         }
 
         function selectFpsPreset(fpsVal) {
@@ -1973,21 +1969,23 @@
         }
 
         // ============================================================
-        // 10. 出力解像度・1ループ秒数・途切れ検知＆ワンクリック改善
+        // 11. 出力解像度・実測LZW容量推定・途切れ検知
         // ============================================================
-        function calcOutputDimensions() {
+        function calcOutputDimensionsForSize(targetShort) {
             if (!state.videoWidth || !state.videoHeight) return { width: 0, height: 0 };
-            const targetShort = state.selectedSize;
             const origW = state.videoWidth;
             const origH = state.videoHeight;
             const shortest = Math.min(origW, origH);
-            // 短辺基準で縮小（元動画より拡大しない）
             const scale = shortest > targetShort ? (targetShort / shortest) : 1;
             let width = Math.max(2, Math.floor((origW * scale) / 2) * 2);
             let height = Math.max(2, Math.floor((origH * scale) / 2) * 2);
             if (width > origW) width = origW;
             if (height > origH) height = origH;
             return { width, height };
+        }
+
+        function calcOutputDimensions() {
+            return calcOutputDimensionsForSize(state.selectedSize);
         }
 
         function updateOutputMetaDisplay() {
@@ -1997,6 +1995,7 @@
             el.metaDuration.textContent = `${state.videoDuration.toFixed(1)}秒`;
             el.metaOutput.textContent = `${width} × ${height}`;
             el.metricResolution.textContent = `${width} × ${height}`;
+            updateSizePresetBadges();
         }
 
         function getTrimRange() {
@@ -2012,6 +2011,127 @@
             return { start, end };
         }
 
+        // ★ 高精度容量推定：実際のフレームを現在の設定でサンプリング＆LZW圧縮して実測する
+        let estDebounceTimer = null;
+        function scheduleAccurateSizeEstimation(width, height, actualFrames, startSec, endSec) {
+            clearTimeout(estDebounceTimer);
+            const token = ++state.estimateToken;
+
+            el.metricEstSize.textContent = '計測中...';
+            el.estSizeBadge.textContent = '推定容量: 計測中...';
+
+            estDebounceTimer = setTimeout(async () => {
+                if (token !== state.estimateToken || !state.videoUrl) return;
+
+                try {
+                    const probeVideo = document.createElement('video');
+                    probeVideo.src = state.videoUrl;
+                    probeVideo.muted = true;
+                    probeVideo.playsInline = true;
+                    probeVideo.preload = 'auto';
+
+                    await new Promise((resolve) => {
+                        const t = setTimeout(resolve, 2500);
+                        probeVideo.onloadeddata = () => { clearTimeout(t); resolve(); };
+                        probeVideo.onerror = () => { clearTimeout(t); resolve(); };
+                        probeVideo.load();
+                    });
+
+                    if (token !== state.estimateToken) return;
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                    const stepBuffers = [];
+
+                    const trimDur = Math.max(0.1, endSec - startSec);
+                    // 開始・中間・終盤の最大3フレーム＋隣接フレームを実測
+                    const samplePoints = actualFrames === 1
+                        ? [startSec]
+                        : actualFrames === 2
+                            ? [startSec, startSec + trimDur * 0.5]
+                            : [startSec + trimDur * 0.1, startSec + trimDur * 0.5, startSec + trimDur * 0.85];
+
+                    const framesRgba = [];
+                    for (const t of samplePoints) {
+                        if (token !== state.estimateToken) return;
+                        await seekTo(probeVideo, Math.min(t, state.videoDuration));
+                        drawHighQualityFrame(probeVideo, ctx, width, height, stepBuffers);
+                        framesRgba.push(new Uint8ClampedArray(ctx.getImageData(0, 0, width, height).data));
+                    }
+
+                    // 静止フレーム統合ON時の実測静止率（連続2フレームの比較）
+                    let staticRatio = 0;
+                    if (state.enableDedup && actualFrames >= 2) {
+                        const dt = Math.min(0.25, (trimDur / state.selectedSpeed) / state.selectedFps * state.selectedSpeed);
+                        const midT = Math.min(startSec + trimDur * 0.4, state.videoDuration);
+                        await seekTo(probeVideo, Math.min(midT + dt, state.videoDuration));
+                        drawHighQualityFrame(probeVideo, ctx, width, height, stepBuffers);
+                        const nextRgba = ctx.getImageData(0, 0, width, height).data;
+                        const baseRgba = framesRgba[Math.min(1, framesRgba.length - 1)];
+                        if (isFrameNearlyIdentical(baseRgba, nextRgba, width, height)) {
+                            staticRatio = 0.35; // 静止区間が多い動画
+                        }
+                    }
+
+                    probeVideo.pause();
+                    probeVideo.removeAttribute('src');
+                    probeVideo.load();
+
+                    if (token !== state.estimateToken) return;
+
+                    // 画質仕上げ解決
+                    let resolvedFinish = state.selectedFinish;
+                    if (resolvedFinish === 'auto') {
+                        resolvedFinish = detectFinishModeFromRgba(framesRgba[0], width, height);
+                        el.autoFinishBadge.textContent = resolvedFinish === 'smooth'
+                            ? '自動判定: 実写向け（なめらか）'
+                            : '自動判定: 画面録画向け（くっきり）';
+                    }
+
+                    // 固定パレットまたはフレーム別パレットで実際にLZWエンコードしてバイト数を実測
+                    let totalSampledBytes = 0;
+                    let globalPal = null;
+                    if (state.selectedPaletteMode === 'global') {
+                        const wu = new WuQuantizer();
+                        for (const rgba of framesRgba) wu.addRgba(rgba, 2);
+                        globalPal = wu.quantize(256);
+                    }
+
+                    for (const rgba of framesRgba) {
+                        let pal = globalPal;
+                        if (!pal) {
+                            const wu = new WuQuantizer();
+                            wu.addRgba(rgba, 2);
+                            pal = wu.quantize(256);
+                        }
+                        const indices = mapPixelsToPalette(rgba, width, height, pal, resolvedFinish);
+                        const lzw = lzwEncodeIndices(indices);
+                        // 1フレームあたりのヘッダ(18B) + ローカルパレット(768B if local) + LZW実測サイズ
+                        const overhead = state.selectedPaletteMode === 'global' ? 18 : (18 + 768);
+                        totalSampledBytes += lzw.length + overhead;
+                    }
+
+                    const avgFrameBytes = totalSampledBytes / framesRgba.length;
+                    const effectiveFrames = Math.max(1, Math.round(actualFrames * (1 - staticRatio)));
+                    const headerBytes = state.selectedPaletteMode === 'global' ? (13 + 768 + 19 + 1) : (13 + 19 + 1);
+                    const estBytes = Math.round(headerBytes + avgFrameBytes * effectiveFrames);
+
+                    state.lastEstimatedBytes = estBytes;
+                    const estLabel = estBytes < 2.5 * 1024 * 1024 ? '軽量' : (estBytes < 8 * 1024 * 1024 ? '標準' : '重め');
+                    el.metricEstSize.textContent = `約 ${formatBytes(estBytes)}`;
+                    el.estSizeBadge.textContent = `推定容量: ${estLabel} (約${formatBytes(estBytes)})`;
+                } catch (_) {
+                    // フォールバック計算
+                    const fallback = Math.round(width * height * actualFrames * 0.18);
+                    state.lastEstimatedBytes = fallback;
+                    el.metricEstSize.textContent = `約 ${formatBytes(fallback)}`;
+                    el.estSizeBadge.textContent = `推定容量: 約${formatBytes(fallback)}`;
+                }
+            }, 180);
+        }
+
         function updateLoopAndWarningUI() {
             if (!state.videoUrl || !state.videoDuration) {
                 el.loopSecondsValue.textContent = '--.-';
@@ -2019,8 +2139,8 @@
                 el.metricFrames.textContent = `-- / ${MAX_FRAMES}`;
                 el.metricResolution.textContent = '-- × --';
                 el.metricEstSize.textContent = '--';
-                el.estSizeBadge.textContent = '容量目安: --';
-                el.loopFormulaHint.textContent = '動画を選ぶと自動計算されます';
+                el.estSizeBadge.textContent = '推定容量: --';
+                el.loopFormulaHint.textContent = '動画を選ぶと実フレームから精密計算します';
                 el.statusOkBadge.classList.add('hidden');
                 el.truncationWarningPanel.classList.add('hidden');
                 return;
@@ -2042,13 +2162,8 @@
             el.metricFrames.textContent = `${expectedFrames} / ${MAX_FRAMES}`;
             el.metricResolution.textContent = `${width} × ${height}`;
 
-            // 容量の簡易推定（固定パレットと静止統合の軽量化を加味）
-            const paletteFactor = state.selectedPaletteMode === 'global' ? 0.85 : 1.0;
-            const dedupFactor = state.enableDedup ? 0.78 : 1.0;
-            const estBytes = Math.round(width * height * actualFrames * 0.20 * paletteFactor * dedupFactor);
-            const estLabel = estBytes < 2.5 * 1024 * 1024 ? '軽量' : (estBytes < 8 * 1024 * 1024 ? '標準' : '重め');
-            el.metricEstSize.textContent = `約 ${formatBytes(estBytes)}`;
-            el.estSizeBadge.textContent = `容量目安: ${estLabel} (約${formatBytes(estBytes)})`;
+            // 実測ベースの精密容量推定を実行
+            scheduleAccurateSizeEstimation(width, height, actualFrames, start, end);
 
             // 途切れ検知
             const warnings = [];
@@ -2064,7 +2179,6 @@
                     `予想フレーム数（${expectedFrames}枚）が上限（${MAX_FRAMES}枚）を超えるため、元動画の約 ${cutoffSourceSec.toFixed(1)} 秒地点で後半が途切れます。`
                 );
 
-                // 改善案1: 再生速度を上げる
                 const neededSpeed = (trimDur * fps) / MAX_FRAMES;
                 const suggestedSpeed = SPEED_PRESETS.find((s) => s >= neededSpeed && s > speed);
                 if (suggestedSpeed) {
@@ -2077,7 +2191,6 @@
                     });
                 }
 
-                // 改善案2: FPSを下げる
                 const lowerFpsList = [8, 5].filter((f) => f < fps);
                 const bestFps = lowerFpsList.find((f) => Math.floor(loopSec * f) <= MAX_FRAMES) || lowerFpsList[0];
                 if (bestFps) {
@@ -2145,7 +2258,7 @@
         }
 
         // ============================================================
-        // 11. 動画読み込み・WebM duration解決・トリミング制御
+        // 12. 動画読み込み・WebM duration解決・トリミング制御
         // ============================================================
         function setTrimValues(start, end) {
             const dur = state.videoDuration || 10;
@@ -2169,7 +2282,6 @@
             if (Number.isFinite(videoEl.duration) && videoEl.duration > 0) {
                 return videoEl.duration;
             }
-            // MediaRecorder製WebMなどで duration が Infinity / NaN の場合の解決処理
             try {
                 await new Promise((resolve) => {
                     const timer = setTimeout(resolve, 1500);
@@ -2241,7 +2353,6 @@
                     el.videoAspectBadge.textContent = '正方形動画';
                 }
 
-                // トリミングスライダー上限設定
                 el.trimStartSlider.min = '0';
                 el.trimStartSlider.max = state.videoDuration.toFixed(1);
                 el.trimEndSlider.min = '0.1';
@@ -2288,7 +2399,7 @@
         }
 
         // ============================================================
-        // 12. PC画面録画機能（MIME自動フォールバック・iframe警告対応）
+        // 13. PC画面録画機能
         // ============================================================
         function getSupportedRecorderMimeType() {
             const candidates = [
@@ -2364,7 +2475,6 @@
                     await loadVideoSource(blob, `screen_record_${formatTimestampForFile(Date.now())}.${ext}`, elapsedSec);
                 };
 
-                // ブラウザ側の「共有を停止」ボタンが押されたときも安全に停止
                 const videoTrack = stream.getVideoTracks()[0];
                 if (videoTrack) {
                     videoTrack.onended = () => {
@@ -2415,7 +2525,7 @@
         }
 
         // ============================================================
-        // 13. ステップダウン高精細リサイズ・シーク・映像タイプ自動判定・静止判定
+        // 14. ステップダウン高精細リサイズ・シーク・映像タイプ判定
         // ============================================================
         function seekTo(videoEl, timeSec) {
             return new Promise((resolve) => {
@@ -2442,7 +2552,6 @@
             });
         }
 
-        // 2倍以上の縮小時に中間Canvasで段階的に縮小しジャギーや文字潰れを防止
         function drawHighQualityFrame(videoEl, dstCtx, dstW, dstH, stepBuffers) {
             const srcW = videoEl.videoWidth || dstW;
             const srcH = videoEl.videoHeight || dstH;
@@ -2485,7 +2594,6 @@
             dstCtx.drawImage(source, 0, 0, dstW, dstH);
         }
 
-        // 高速サンプリング差分比較による静止フレーム判定
         function isFrameNearlyIdentical(prevRgba, currRgba, width, height) {
             const totalPixels = width * height;
             if (totalPixels === 0) return true;
@@ -2509,7 +2617,6 @@
             return avgChannelDiff < 1.5 && changedRatio < 0.0025;
         }
 
-        // サンプルフレームの色多様性・フラット率から実写(smooth)／画面録画(crisp)を自動判定
         function detectFinishModeFromRgba(rgba, width, height) {
             const totalPixels = width * height;
             if (totalPixels === 0) return 'smooth';
@@ -2545,7 +2652,7 @@
         }
 
         // ============================================================
-        // 14. 1フレーム即時画質チェック（元動画 vs GIF変換後 比較モーダル）
+        // 15. 1フレーム即時画質チェック（1フレーム実測容量も表示）
         // ============================================================
         function setQualityCheckViewMode(mode) {
             state.qcMode = mode;
@@ -2592,14 +2699,12 @@
             const { width: w, height: h } = calcOutputDimensions();
             const stepBuffers = [];
 
-            // 元動画の現在フレームを高精細リサイズ
             el.qcCanvasOrig.width = w;
             el.qcCanvasOrig.height = h;
             const origCtx = el.qcCanvasOrig.getContext('2d', { willReadFrequently: true });
             drawHighQualityFrame(el.videoPreview, origCtx, w, h, stepBuffers);
             const origImgData = origCtx.getImageData(0, 0, w, h);
 
-            // 画質仕上げ判定
             let resolvedFinish = state.selectedFinish;
             let finishDesc = resolvedFinish === 'smooth' ? 'なめらか (FS 75%)' : 'くっきり (ディザOFF)';
             if (resolvedFinish === 'auto') {
@@ -2610,13 +2715,12 @@
                 el.autoFinishBadge.textContent = finishDesc;
             }
 
-            // Wu量子化 + 厳密マッピング
             const wu = new WuQuantizer();
             wu.addRgba(origImgData.data, 1);
             const palInfo = wu.quantize(256);
             const indices = mapPixelsToPalette(origImgData.data, w, h, palInfo, resolvedFinish);
+            const lzwBytes = lzwEncodeIndices(indices).length;
 
-            // インデックスからGIF変換後ImageDataを再構築
             const gifImgData = new ImageData(w, h);
             const dst = gifImgData.data;
             const { palR, palG, palB } = palInfo;
@@ -2637,14 +2741,14 @@
 
             const elapsedMs = Math.round(performance.now() - t0);
             el.qcMeta.textContent = `出力解像度: ${w}×${h} • 抽出色数: ${palInfo.colorCount}色 • 仕上げ: ${finishDesc}`;
-            el.qcInfoText.textContent = `生成時間: ${elapsedMs}ms`;
+            el.qcInfoText.textContent = `1枚実測容量: ${formatBytes(lzwBytes)} (${elapsedMs}ms)`;
 
             setQualityCheckViewMode('side');
             el.qualityCheckModal.classList.remove('hidden');
         }
 
         // ============================================================
-        // 15. GIF変換メイン処理（固定パレット事前サンプリング対応）
+        // 16. GIF変換メイン処理
         // ============================================================
         function finishConversionUI() {
             state.isConverting = false;
@@ -2684,7 +2788,6 @@
                 const frameDelayCs = Math.max(2, Math.round(100 / fps));
                 const { width: gifWidth, height: gifHeight } = calcOutputDimensions();
 
-                // オフスクリーン動画で安全にフレーム抽出
                 offVideo = document.createElement('video');
                 offVideo.src = state.videoUrl;
                 offVideo.muted = true;
@@ -2708,7 +2811,6 @@
                 const loopDuration = trimDuration / speed;
                 const totalSamples = Math.min(MAX_FRAMES, Math.max(1, Math.floor(loopDuration * fps)));
 
-                // Pass 1: 固定パレット生成（最大24フレーム均等サンプリング）＆ 映像タイプ自動判定
                 let globalPaletteInfo = null;
                 let resolvedFinish = selectedFinish;
                 let autoDetectedLabel = '';
@@ -2733,7 +2835,6 @@
                         const rgba = ctx.getImageData(0, 0, gifWidth, gifHeight).data;
                         wuGlobal.addRgba(rgba, pixelStride);
 
-                        // 先頭付近のフレームで自動判定を実施
                         if (selectedFinish === 'auto' && s === Math.min(1, sampleCount - 1)) {
                             resolvedFinish = detectFinishModeFromRgba(rgba, gifWidth, gifHeight);
                             autoDetectedLabel = resolvedFinish === 'smooth'
@@ -2762,7 +2863,6 @@
                     await yieldToUI();
                 }
 
-                // Pass 2: ストリーミング式フレーム抽出・エンコード
                 const encoder = new PureGifEncoder(gifWidth, gifHeight, resolvedFinish, globalPaletteInfo);
                 const basePct = selectedPaletteMode === 'global' ? 20 : 0;
                 const encodeSpanPct = 98 - basePct;
@@ -2833,7 +2933,29 @@
                 el.gifResultImg.src = gifUrl;
                 const finishTag = resolvedFinish === 'smooth' ? 'なめらか' : 'くっきり';
                 const palTag = selectedPaletteMode === 'global' ? '固定パレット' : 'フレーム別';
-                el.resultMeta.textContent = `1ループ約${actualLoopDuration.toFixed(1)}秒 • ${gifWidth}×${gifHeight} • ${fps}fps • ${palTag}/${finishTag} • ${formatBytes(blob.size)}`;
+                const actualSizeFormatted = formatBytes(blob.size);
+
+                // ★ ダウンロード前の実際のGIF容量を明確に表示
+                el.resultMeta.textContent = `1ループ約${actualLoopDuration.toFixed(1)}秒 • ${gifWidth}×${gifHeight} • ${fps}fps • ${palTag}/${finishTag}`;
+                el.resultActualSize.textContent = actualSizeFormatted;
+                el.btnDownloadLabel.textContent = `GIFをダウンロード (${actualSizeFormatted})`;
+
+                if (blob.size < 2.5 * 1024 * 1024) {
+                    el.resultSizeBadge.textContent = '軽量（SNS・チャット最適）';
+                    el.resultSizeBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-600 text-white';
+                } else if (blob.size < 8 * 1024 * 1024) {
+                    el.resultSizeBadge.textContent = '標準サイズ';
+                    el.resultSizeBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500 text-white';
+                } else {
+                    el.resultSizeBadge.textContent = '大容量（サイズ縮小で軽量化可）';
+                    el.resultSizeBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-orange-600 text-white';
+                }
+
+                el.resultSizeCompare.textContent = state.lastEstimatedBytes > 0
+                    ? `事前推定: 約 ${formatBytes(state.lastEstimatedBytes)}`
+                    : '実測出力完了';
+                const avgPerFrame = Math.round(blob.size / Math.max(1, encoder.frameCount));
+                el.resultFrameAvg.textContent = `実出力 ${encoder.frameCount}枚 • 平均 ${formatBytes(avgPerFrame)} / 枚`;
 
                 if (mergedFrames > 0) {
                     el.resultDedupText.textContent = `静止フレームを ${mergedFrames} 枚統合して軽量化しました（全${totalSamples}フレーム → 実出力${encoder.frameCount}フレーム）`;
@@ -2864,7 +2986,7 @@
                     createdAt: createdAt
                 });
 
-                showToast('高画質GIFが完成しました！');
+                showToast(`高画質GIFが完成しました！（実容量: ${actualSizeFormatted}）`);
                 el.resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             } catch (err) {
                 finishConversionUI();
@@ -2884,7 +3006,7 @@
         }
 
         // ============================================================
-        // 16. 変換履歴管理（IndexedDB + メモリフォールバック）
+        // 17. 変換履歴管理（IndexedDB + メモリフォールバック）
         // ============================================================
         function initHistoryDB() {
             return new Promise((resolve) => {
@@ -3070,7 +3192,7 @@
                 const btnDl = document.createElement('button');
                 btnDl.type = 'button';
                 btnDl.className = 'flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors';
-                btnDl.textContent = '再ダウンロード';
+                btnDl.textContent = `再ダウンロード (${formatBytes(item.fileSize)})`;
                 btnDl.addEventListener('click', () => triggerDownload(item.blob, item.fileName));
 
                 const btnView = document.createElement('button');
@@ -3096,23 +3218,19 @@
         }
 
         // ============================================================
-        // 17. イベントリスナー登録
+        // 18. イベントリスナー登録
         // ============================================================
         function bindEvents() {
-            // テーマ・画面サイズ最適化
             el.btnThemeToggle.addEventListener('click', toggleTheme);
             window.addEventListener('resize', updateViewportOptimization);
 
-            // タブ切替
             el.tabCreate.addEventListener('click', () => switchTab('create'));
             el.tabHistory.addEventListener('click', () => switchTab('history'));
             el.btnGotoHistory.addEventListener('click', () => switchTab('history'));
             el.btnBackToCreate.addEventListener('click', () => switchTab('create'));
 
-            // アラート閉じる
             el.btnCloseAlert.addEventListener('click', hideAlert);
 
-            // ファイル選択・ドラッグ＆ドロップ
             el.fileInput.addEventListener('change', (e) => {
                 const file = e.target.files && e.target.files[0];
                 if (file) loadVideoSource(file, file.name);
@@ -3136,15 +3254,12 @@
                 }
             });
 
-            // 録画
             el.btnStartRecord.addEventListener('click', startScreenRecording);
             el.btnStopRecord.addEventListener('click', stopScreenRecording);
 
-            // 動画リセット・即時画質チェック
             el.btnResetVideo.addEventListener('click', resetVideoInput);
             el.btnQualityCheck.addEventListener('click', runInstantQualityCheck);
 
-            // トリミング操作
             el.trimStartSlider.addEventListener('input', () => {
                 const s = parseFloat(el.trimStartSlider.value);
                 const e = Math.max(s + 0.1, parseFloat(el.trimEnd.value) || state.videoDuration);
@@ -3171,7 +3286,6 @@
                 showToast(`終了位置を ${cur.toFixed(1)}秒 にセットしました`);
             });
 
-            // 選択区間ループ再生
             el.btnPreviewRange.addEventListener('click', () => {
                 if (state.isRangePreviewing) {
                     el.videoPreview.pause();
@@ -3197,7 +3311,6 @@
                 if (state.isRangePreviewing) stopRangePreview();
             });
 
-            // プリセットボタン
             el.sizePresetBtns.forEach((b) => b.addEventListener('click', () => selectSizePreset(b.dataset.size)));
             el.palettePresetBtns.forEach((b) => b.addEventListener('click', () => selectPalettePreset(b.dataset.palette)));
             el.finishPresetBtns.forEach((b) => b.addEventListener('click', () => selectFinishPreset(b.dataset.finish)));
@@ -3209,7 +3322,6 @@
                 updateLoopAndWarningUI();
             });
 
-            // 変換実行・キャンセル・ダウンロード
             el.btnConvert.addEventListener('click', convertVideoToGif);
             el.btnCancelConvert.addEventListener('click', () => {
                 state.cancelRequested = true;
@@ -3221,7 +3333,6 @@
                 }
             });
 
-            // 1フレーム画質チェックモーダル
             el.btnCloseQc.addEventListener('click', () => el.qualityCheckModal.classList.add('hidden'));
             el.btnQcCloseBottom.addEventListener('click', () => el.qualityCheckModal.classList.add('hidden'));
             el.qualityCheckModal.addEventListener('click', (e) => {
@@ -3231,7 +3342,6 @@
             el.qcViewGif.addEventListener('click', () => setQualityCheckViewMode('gif'));
             el.qcViewOrig.addEventListener('click', () => setQualityCheckViewMode('orig'));
 
-            // 拡大プレビューモーダル
             el.btnCloseModal.addEventListener('click', () => el.previewModal.classList.add('hidden'));
             el.previewModal.addEventListener('click', (e) => {
                 if (e.target === el.previewModal) el.previewModal.classList.add('hidden');
@@ -3242,7 +3352,6 @@
                 }
             });
 
-            // 履歴全削除モーダル
             el.btnClearHistory.addEventListener('click', () => el.confirmModal.classList.remove('hidden'));
             el.btnConfirmCancel.addEventListener('click', () => el.confirmModal.classList.add('hidden'));
             el.confirmModal.addEventListener('click', (e) => {
@@ -3257,7 +3366,7 @@
         }
 
         // ============================================================
-        // 18. 初期化
+        // 19. 初期化
         // ============================================================
         async function init() {
             initTheme();
